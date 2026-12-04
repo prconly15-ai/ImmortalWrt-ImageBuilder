@@ -57,7 +57,7 @@ PACKAGES="$PACKAGES openssh-sftp-server"
 PACKAGES="$PACKAGES luci-i18n-filemanager-zh-cn"
 
 # OpenGFW 所需 NFQUEUE / Netlink 内核依赖；OpenGFW 软件本体后续手动安装
-PACKAGES="$PACKAGES kmod-nfnetlink kmod-nfnetlink-queue kmod-nft-queue kmod-ipt-nfqueue kmod-nf-conntrack-netlink"
+PACKAGES="$PACKAGES kmod-nfnetlink kmod-nfnetlink-queue kmod-nft-queue kmod-ipt-nfqueue kmod-nf-conntrack-netlink iptables-mod-nfqueue"
 # OpenAppFilter 通用内核依赖；kmod-oaf 本体必须另行提供并匹配本次固件的内核 ABI
 PACKAGES="$PACKAGES kmod-nf-conntrack kmod-nf-reject"
 # AdGuard Home 是用户态程序，无专用内核模块
