@@ -42,7 +42,7 @@ cat /home/build/immortalwrt/files/etc/config/pppoe-settings
 echo "$(date '+%Y-%m-%d %H:%M:%S') - Starting build process..."
 
 
-# 定义所需安装的包列表 下列插件你都可以自行删减
+# 基础系统与 LuCI
 PACKAGES=""
 PACKAGES="$PACKAGES curl luci luci-i18n-base-zh-cn"
 PACKAGES="$PACKAGES luci-i18n-firewall-zh-cn"
@@ -55,6 +55,13 @@ PACKAGES="$PACKAGES luci-i18n-ttyd-zh-cn"
 PACKAGES="$PACKAGES openssh-sftp-server"
 # 文件管理器
 PACKAGES="$PACKAGES luci-i18n-filemanager-zh-cn"
+
+# OpenGFW 所需 NFQUEUE / Netlink 内核依赖；OpenGFW 软件本体后续手动安装
+PACKAGES="$PACKAGES kmod-nfnetlink kmod-nfnetlink-queue kmod-nft-queue kmod-ipt-nfqueue kmod-nf-conntrack-netlink"
+# OpenAppFilter 通用内核依赖；kmod-oaf 本体必须另行提供并匹配本次固件的内核 ABI
+PACKAGES="$PACKAGES kmod-nf-conntrack kmod-nf-reject"
+# AdGuard Home 是用户态程序，无专用内核模块
+# 三个软件本体及其 LuCI 插件均按要求不预装，刷机后手动安装
 
 
 # 第三方软件包 合并
