@@ -47,6 +47,11 @@ echo "$(date '+%Y-%m-%d %H:%M:%S') - 开始构建固件..."
 # 定义所需安装的包列表 下列插件你都可以自行删减
 PACKAGES=""
 PACKAGES="$PACKAGES curl"
+# OpenGFW NFQUEUE / netlink kernel prerequisites (software is installed manually later)
+PACKAGES="$PACKAGES kmod-nfnetlink kmod-nfnetlink-queue kmod-nft-queue kmod-ipt-nfqueue kmod-nf-conntrack-netlink"
+# OpenAppFilter kernel prerequisites; kmod-oaf itself must be supplied for the exact kernel ABI separately
+PACKAGES="$PACKAGES kmod-nf-conntrack kmod-nf-reject"
+# AdGuard Home runs in userspace and does not require a dedicated kernel module
 PACKAGES="$PACKAGES luci-i18n-diskman-zh-cn"
 PACKAGES="$PACKAGES luci-i18n-firewall-zh-cn"
 PACKAGES="$PACKAGES luci-theme-argon"
